@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <style>
+    .container {
+      width: 200px;
+      background-color: rgb(147, 152, 152);
+      text-align: center;
+      padding: 10px;
+      border-radius: 10px;
+      border: 2px solid;
+      margin: 50px auto;
+    }
+    input {
+      margin: 10px;
+      width: 80%;
+      border-radius: 5px;
+      padding: 5px;
+    }
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+    }
+    button{
+        padding: 4px;
+        border-radius: 4px;
+        background-color: rgb(0, 229, 255);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>DINESH CALC</h3>
+    <input type="text" id="v1" placeholder="Value 1">
+    <input type="text" id="operator" placeholder="Operator (+, -, *, /, %)">
+    <input type="text" id="v2" placeholder="Value 2">
+    <button type="button" onclick="run()">CALCULATE</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function run() {
+      const V1 = Number(document.getElementById("v1").value);
+      const operator = document.getElementById("operator").value.trim();
+      const V2 = Number(document.getElementById("v2").value);
+      const resultDiv = document.getElementById("result");
+
+      let result;
+
+      switch (operator) {
+        case "+":
+          result = V1 + V2;
+          resultDiv.textContent = "Your addition result is: " + result;
+          break;
+        case "-":
+          result = V1 - V2;
+          resultDiv.textContent = "Your subtraction result is: " + result;
+          break;
+        case "*":
+          result = V1 * V2;
+          resultDiv.textContent = "Your multiplication result is: " + result;
+          break;
+        case "/":
+          result = V2 !== 0 ? V1 / V2 : "Cannot divide by zero";
+          resultDiv.textContent = "Your division result is: " + result;
+          break;
+        case "%":
+          result = V1 % V2;
+          resultDiv.textContent = "Your modulus result is: " + result;
+          break;
+        default:
+          resultDiv.textContent = "Invalid operator. Use +, -, *, /, or %.";
+      }
+    }
+  </script>
+</body>
+</html>
